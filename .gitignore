@@ -1,0 +1,11 @@
+@"
+build/
+target/
+dist/
+nbproject/private/
+*.class
+*.jar
+.idea/
+.vscode/
+.DS_Store
+"@ | Out-File -Encoding utf8 .gitignore

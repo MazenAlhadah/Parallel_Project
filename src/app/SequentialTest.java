@@ -1,0 +1,72 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package app;
+
+/**
+ *
+ * @author mmazn
+ */
+import java.util.List;
+import model.Point;
+import model.KMeansConfig;
+import model.KMeansResult;
+import model.Cluster;
+import data.DataGenerator;
+import algorithm.KMeansSequential;
+
+public class SequentialTest {
+
+    public static void main(String[] args) {
+
+        List<Point> points =
+                DataGenerator.generateData(10000, 42);
+
+        KMeansConfig config =
+                new KMeansConfig(3, 100, 0.001, 42);
+
+        KMeansSequential kmeans =
+                new KMeansSequential();
+
+        KMeansResult result =
+                kmeans.fit(points, config);
+
+        System.out.println("Sequential K-Means Results");
+        System.out.println("--------------------------");
+
+        System.out.println("Dataset Size: " + points.size());
+
+        System.out.println("Number of Clusters: "
+                + config.getK());
+
+        System.out.println("Iterations: "
+                + result.getIterations());
+
+        System.out.println("SSE: "
+                + result.getSse());
+
+        System.out.println("Execution Time: "
+                + result.getExecutionTime() + " ms");
+
+        System.out.println("\nCluster Details:");
+
+        int index = 1;
+
+        for (Cluster cluster : result.getClusters()) {
+
+            System.out.println("Cluster " + index);
+
+            System.out.println("Centroid: ("
+                    + cluster.getCentroid().getX()
+                    + ", "
+                    + cluster.getCentroid().getY()
+                    + ")");
+
+            System.out.println("Points: "
+                    + cluster.getPoints().size());
+
+            index++;
+        }
+    }
+}
