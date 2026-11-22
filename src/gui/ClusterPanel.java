@@ -100,8 +100,6 @@ public class ClusterPanel extends JPanel {
 
             g2.setColor(color);
 
-            // Draw cluster points
-
             for (Point point : cluster.getPoints()) {
 
                 int x = margin + (int) (
@@ -115,7 +113,6 @@ public class ClusterPanel extends JPanel {
                 g2.fillOval(x, y, 5, 5);
             }
 
-            // Draw centroid
 
             Point centroid = cluster.getCentroid();
 
