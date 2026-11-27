@@ -85,7 +85,7 @@
                           <Component id="btnClear" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <EmptySpace pref="142" max="32767" attributes="0"/>
+                  <EmptySpace pref="271" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -187,24 +187,24 @@
                       <Component id="lblSequentialTime" max="32767" attributes="0"/>
                       <Component id="lblSequentialTime1" max="32767" attributes="0"/>
                   </Group>
-                  <EmptySpace max="32767" attributes="0"/>
+                  <EmptySpace min="-2" pref="63" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="lblParallelTime1" min="-2" pref="103" max="-2" attributes="0"/>
                       <Component id="lblParallelTime" min="-2" pref="103" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
+                  <EmptySpace max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="lblSpeedup1" min="-2" pref="86" max="-2" attributes="0"/>
                       <Component id="lblSpeedup" min="-2" pref="86" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="lblSSE1" alignment="0" min="-2" max="-2" attributes="0"/>
-                      <Component id="lblSequentialSSE" alignment="0" min="-2" pref="75" max="-2" attributes="0"/>
+                      <Component id="lblSSE1" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblSequentialSSE" min="-2" pref="110" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="32767" attributes="0"/>
-                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                      <Component id="lblParallelSSE" min="-2" pref="75" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Component id="lblParallelSSE" min="-2" pref="109" max="-2" attributes="0"/>
                       <Component id="lblSSE2" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
