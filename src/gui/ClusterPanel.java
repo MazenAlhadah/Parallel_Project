@@ -112,58 +112,7 @@ public class ClusterPanel extends JPanel {
         double rangeX = Math.max(maxX - minX, 1);
         double rangeY = Math.max(maxY - minY, 1);
 
-        if (centroidHistory != null && centroidHistory.size() > 1 && centroidHistory.get(0).size() == clusters.size()) {
-
-            for (int clusterIndex = 0;
-                    clusterIndex < clusters.size();
-                    clusterIndex++) {
-
-                Color color = clusterColors[
-                        clusterIndex % clusterColors.length
-                ];
-
-                g2.setColor(color);
-
-                for (int i = 1; i < centroidHistory.size(); i++) {
-
-                    Point previous = centroidHistory.get(i - 1)
-                            .get(clusterIndex);
-
-                    Point current = centroidHistory.get(i)
-                            .get(clusterIndex);
-
-                    int x1 = margin + (int) (
-                            (previous.getX() - minX) / rangeX * width
-                    );
-
-                    int y1 = getHeight() - margin - (int) (
-                            (previous.getY() - minY) / rangeY * height
-                    );
-
-                    int x2 = margin + (int) (
-                            (current.getX() - minX) / rangeX * width
-                    );
-
-                    int y2 = getHeight() - margin - (int) (
-                            (current.getY() - minY) / rangeY * height
-                    );
-
-                    g2.drawLine(x1, y1, x2, y2);
-                }
-
-                Point initial = centroidHistory.get(0).get(clusterIndex);
-
-                int startX = margin + (int) (
-                        (initial.getX() - minX) / rangeX * width
-                );
-
-                int startY = getHeight() - margin - (int) (
-                        (initial.getY() - minY) / rangeY * height
-                );
-
-                g2.fillOval(startX - 4, startY - 4, 8, 8);
-            }
-        }
+        
         
         for (int i = 0; i < clusters.size(); i++) {
 
@@ -204,6 +153,54 @@ public class ClusterPanel extends JPanel {
 
             g2.setColor(color);
             g2.drawOval(cx - 7, cy - 7, 14, 14);
+        }
+        if (centroidHistory != null && centroidHistory.size() > 1 && centroidHistory.get(0).size() == clusters.size()) {
+
+            for (int clusterIndex = 0;
+                    clusterIndex < clusters.size();
+                    clusterIndex++) {
+
+           
+                g2.setColor(Color.BLACK);
+                for (int i = 1; i < centroidHistory.size(); i++) {
+
+                    Point previous = centroidHistory.get(i - 1)
+                            .get(clusterIndex);
+
+                    Point current = centroidHistory.get(i)
+                            .get(clusterIndex);
+
+                    int x1 = margin + (int) (
+                            (previous.getX() - minX) / rangeX * width
+                    );
+
+                    int y1 = getHeight() - margin - (int) (
+                            (previous.getY() - minY) / rangeY * height
+                    );
+
+                    int x2 = margin + (int) (
+                            (current.getX() - minX) / rangeX * width
+                    );
+
+                    int y2 = getHeight() - margin - (int) (
+                            (current.getY() - minY) / rangeY * height
+                    );
+
+                    g2.drawLine(x1, y1, x2, y2);
+                }
+
+                Point initial = centroidHistory.get(0).get(clusterIndex);
+
+                int startX = margin + (int) (
+                        (initial.getX() - minX) / rangeX * width
+                );
+
+                int startY = getHeight() - margin - (int) (
+                        (initial.getY() - minY) / rangeY * height
+                );
+
+                g2.fillOval(startX - 4, startY - 4, 8, 8);
+            }
         }
 
         g2.dispose();
