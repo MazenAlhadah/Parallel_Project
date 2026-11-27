@@ -23,6 +23,7 @@ import model.Point;
 public class ClusterPanel extends JPanel {
 
     private List<Cluster> clusters;
+    private List<List<Point>> centroidHistory;
 
     private final Color[] clusterColors = {
         Color.RED,
@@ -41,6 +42,11 @@ public class ClusterPanel extends JPanel {
 
     public void setClusters(List<Cluster> clusters) {
         this.clusters = clusters;
+        repaint();
+    }
+    
+    public void setCentroidHistory(List<List<Point>> centroidHistory) {
+        this.centroidHistory = centroidHistory;
         repaint();
     }
 
@@ -77,6 +83,22 @@ public class ClusterPanel extends JPanel {
             }
         }
 
+        if (centroidHistory != null) {
+
+            for (List<Point> snapshot : centroidHistory) {
+
+                for (Point centroid : snapshot) {
+
+                    minX = Math.min(minX, centroid.getX());
+                    maxX = Math.max(maxX, centroid.getX());
+
+                    minY = Math.min(minY, centroid.getY());
+                    maxY = Math.max(maxY, centroid.getY());
+                }
+            }
+        }
+        
+        
         if (minX == Double.MAX_VALUE) {
             g2.dispose();
             return;
@@ -90,6 +112,59 @@ public class ClusterPanel extends JPanel {
         double rangeX = Math.max(maxX - minX, 1);
         double rangeY = Math.max(maxY - minY, 1);
 
+        if (centroidHistory != null && centroidHistory.size() > 1 && centroidHistory.get(0).size() == clusters.size()) {
+
+            for (int clusterIndex = 0;
+                    clusterIndex < clusters.size();
+                    clusterIndex++) {
+
+                Color color = clusterColors[
+                        clusterIndex % clusterColors.length
+                ];
+
+                g2.setColor(color);
+
+                for (int i = 1; i < centroidHistory.size(); i++) {
+
+                    Point previous = centroidHistory.get(i - 1)
+                            .get(clusterIndex);
+
+                    Point current = centroidHistory.get(i)
+                            .get(clusterIndex);
+
+                    int x1 = margin + (int) (
+                            (previous.getX() - minX) / rangeX * width
+                    );
+
+                    int y1 = getHeight() - margin - (int) (
+                            (previous.getY() - minY) / rangeY * height
+                    );
+
+                    int x2 = margin + (int) (
+                            (current.getX() - minX) / rangeX * width
+                    );
+
+                    int y2 = getHeight() - margin - (int) (
+                            (current.getY() - minY) / rangeY * height
+                    );
+
+                    g2.drawLine(x1, y1, x2, y2);
+                }
+
+                Point initial = centroidHistory.get(0).get(clusterIndex);
+
+                int startX = margin + (int) (
+                        (initial.getX() - minX) / rangeX * width
+                );
+
+                int startY = getHeight() - margin - (int) (
+                        (initial.getY() - minY) / rangeY * height
+                );
+
+                g2.fillOval(startX - 4, startY - 4, 8, 8);
+            }
+        }
+        
         for (int i = 0; i < clusters.size(); i++) {
 
             Cluster cluster = clusters.get(i);

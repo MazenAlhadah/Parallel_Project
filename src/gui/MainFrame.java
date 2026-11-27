@@ -72,8 +72,10 @@ public class MainFrame extends javax.swing.JFrame {
         lblSequentialTime = new javax.swing.JLabel();
         lblParallelTime = new javax.swing.JLabel();
         lblSpeedup = new javax.swing.JLabel();
-        lblSSE = new javax.swing.JLabel();
+        lblSequentialSSE = new javax.swing.JLabel();
         lblIterations = new javax.swing.JLabel();
+        lblSSE2 = new javax.swing.JLabel();
+        lblParallelSSE = new javax.swing.JLabel();
         panelVisualization = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -129,7 +131,7 @@ public class MainFrame extends javax.swing.JFrame {
                         .addComponent(btnRun)
                         .addGap(57, 57, 57)
                         .addComponent(btnClear)))
-                .addContainerGap(174, Short.MAX_VALUE))
+                .addContainerGap(142, Short.MAX_VALUE))
         );
         ControlsLayout.setVerticalGroup(
             ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -159,7 +161,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         lblSpeedup1.setText("Speedup");
 
-        lblSSE1.setText("SSE");
+        lblSSE1.setText("SequentialSSE");
 
         lblIterations1.setText("Iterations");
 
@@ -169,9 +171,13 @@ public class MainFrame extends javax.swing.JFrame {
 
         lblSpeedup.setText("-");
 
-        lblSSE.setText("-");
+        lblSequentialSSE.setText("-");
 
         lblIterations.setText("-");
+
+        lblSSE2.setText("ParallelSSE");
+
+        lblParallelSSE.setText("-");
 
         javax.swing.GroupLayout ResultsLayout = new javax.swing.GroupLayout(Results);
         Results.setLayout(ResultsLayout);
@@ -183,45 +189,52 @@ public class MainFrame extends javax.swing.JFrame {
                     .addComponent(lblSequentialTime, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblSequentialTime1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblParallelTime1, javax.swing.GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE)
-                    .addComponent(lblParallelTime, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblParallelTime1, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblParallelTime, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(32, 32, 32)
+                .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblSpeedup1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblSpeedup, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(28, 28, 28)
+                .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblSSE1)
+                    .addComponent(lblSequentialSSE, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblSpeedup, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lblSpeedup1, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE))
-                .addGap(46, 46, 46)
+                    .addComponent(lblParallelSSE, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblSSE2))
+                .addGap(18, 18, 18)
                 .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblSSE1, javax.swing.GroupLayout.DEFAULT_SIZE, 69, Short.MAX_VALUE)
-                    .addComponent(lblSSE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(48, 48, 48)
-                .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblIterations1, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
-                    .addComponent(lblIterations, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(35, 35, 35))
+                    .addComponent(lblIterations1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(ResultsLayout.createSequentialGroup()
+                        .addComponent(lblIterations, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())))
         );
         ResultsLayout.setVerticalGroup(
             ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(ResultsLayout.createSequentialGroup()
-                .addGap(39, 39, 39)
+                .addGap(33, 33, 33)
                 .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblSequentialTime1)
                     .addComponent(lblParallelTime1)
                     .addComponent(lblSpeedup1)
                     .addComponent(lblSSE1)
-                    .addComponent(lblIterations1))
+                    .addComponent(lblIterations1)
+                    .addComponent(lblSSE2))
                 .addGap(18, 18, 18)
                 .addGroup(ResultsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblSequentialTime)
                     .addComponent(lblParallelTime)
                     .addComponent(lblSpeedup)
-                    .addComponent(lblSSE)
-                    .addComponent(lblIterations))
-                .addContainerGap(20, Short.MAX_VALUE))
+                    .addComponent(lblSequentialSSE)
+                    .addComponent(lblIterations)
+                    .addComponent(lblParallelSSE))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
 
         panelVisualization.setBackground(new java.awt.Color(255, 255, 255));
-        panelVisualization.setBorder(javax.swing.BorderFactory.createLineBorder(null));
+        panelVisualization.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         javax.swing.GroupLayout panelVisualizationLayout = new javax.swing.GroupLayout(panelVisualization);
         panelVisualization.setLayout(panelVisualizationLayout);
@@ -231,7 +244,7 @@ public class MainFrame extends javax.swing.JFrame {
         );
         panelVisualizationLayout.setVerticalGroup(
             panelVisualizationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 269, Short.MAX_VALUE)
+            .addGap(0, 275, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -240,7 +253,10 @@ public class MainFrame extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(Controls, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(Results, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(panelVisualization, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(panelVisualization, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -365,7 +381,11 @@ public class MainFrame extends javax.swing.JFrame {
                             String.format("%.2fx", speedup)
                     );
 
-                    lblSSE.setText(
+                    lblSequentialSSE.setText(
+                            String.format("%.2f", seqResult.getSse())
+                    );
+
+                    lblParallelSSE.setText(
                             String.format("%.2f", parResult.getSse())
                     );
 
@@ -377,6 +397,9 @@ public class MainFrame extends javax.swing.JFrame {
 
                     clusterPanel.setClusters(
                             parResult.getClusters()
+                    );
+                    clusterPanel.setCentroidHistory(
+                            parResult.getCentroidHistory()
                     );
 
                 } catch (Exception e) {
@@ -403,11 +426,11 @@ public class MainFrame extends javax.swing.JFrame {
         lblSequentialTime.setText("-");
         lblParallelTime.setText("-");
         lblSpeedup.setText("-");
-        lblSSE.setText("-");
+        lblSequentialSSE.setText("-");
         lblIterations.setText("-");
-
+        lblParallelSSE.setText("-");
         clusterPanel.setClusters(null);
-
+        clusterPanel.setCentroidHistory(null);
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void txtMaxIterationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMaxIterationsActionPerformed
@@ -454,10 +477,12 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lbMaxIterations;
     private javax.swing.JLabel lblIterations;
     private javax.swing.JLabel lblIterations1;
+    private javax.swing.JLabel lblParallelSSE;
     private javax.swing.JLabel lblParallelTime;
     private javax.swing.JLabel lblParallelTime1;
-    private javax.swing.JLabel lblSSE;
     private javax.swing.JLabel lblSSE1;
+    private javax.swing.JLabel lblSSE2;
+    private javax.swing.JLabel lblSequentialSSE;
     private javax.swing.JLabel lblSequentialTime;
     private javax.swing.JLabel lblSequentialTime1;
     private javax.swing.JLabel lblSpeedup;

@@ -20,6 +20,10 @@ import data.DataGenerator;
 import algorithm.KMeansSequential;
 import algorithm.KMeansParallel;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
+import model.Cluster;
+
 public class PerformanceTest {
 
     public static void main(String[] args) {
@@ -69,6 +73,11 @@ public class PerformanceTest {
                 long[] sequentialTimes = new long[repetitions];
                 long[] parallelTimes = new long[repetitions];
 
+                
+                long[][] sequentialIterationTimes = new long[repetitions][];
+                long[][] parallelIterationTimes = new long[repetitions][];
+                
+                
                 int seqIterations = 0;
                 int parIterations = 0;
 
@@ -99,15 +108,21 @@ public class PerformanceTest {
                     parallelTimes[run] =
                             parResult.getExecutionTimeNanos();
 
+                    
+                    sequentialIterationTimes[run] =
+                            seqResult.getIterationTimesNanos();
+
+                    parallelIterationTimes[run] =
+                            parResult.getIterationTimesNanos();
+                    
+                    
                     seqIterations = seqResult.getIterations();
                     parIterations = parResult.getIterations();
 
                     seqSSE = seqResult.getSse();
                     parSSE = parResult.getSse();
 
-                    if (seqIterations != parIterations ||
-                            Math.abs(seqSSE - parSSE) > 0.000001) {
-
+                    if (!resultsMatch(seqResult, parResult)) {
                         resultsMatch = false;
                     }
                 }
@@ -155,6 +170,36 @@ public class PerformanceTest {
                         medianParallel,
                         speedup
                 );
+                
+                System.out.println("\nIteration Times (Median):");
+
+                System.out.printf(
+                        "%-12s %-20s %-20s%n",
+                        "Iteration",
+                        "Sequential (ms)",
+                        "Parallel (ms)"
+                );
+
+                int commonIterations = Math.min(
+                        seqIterations,
+                        parIterations
+                );
+
+                for (int i = 0; i < commonIterations; i++) {
+
+                    double seqIterationMedian =
+                            calculateIterationMedian(sequentialIterationTimes, i);
+
+                    double parIterationMedian =
+                            calculateIterationMedian(parallelIterationTimes, i);
+
+                    System.out.printf(
+                            "%-12d %-20.2f %-20.2f%n",
+                            i + 1,
+                            seqIterationMedian,
+                            parIterationMedian
+                    );
+                }
             }
         }
     }
@@ -173,5 +218,90 @@ public class PerformanceTest {
 
         return (sortedTimes[middle - 1] + sortedTimes[middle])
                 / 2.0 / 1_000_000.0;
+    }
+    
+    
+    private static boolean resultsMatch(
+        KMeansResult sequential,
+        KMeansResult parallel) {
+
+        if (sequential.getIterations() != parallel.getIterations()) {
+            return false;
+        }
+
+        if (sequential.getClusters().size() != parallel.getClusters().size()) {
+            return false;
+        }
+
+        if (Math.abs(sequential.getSse() - parallel.getSse()) > 1e-6) {
+            return false;
+        }
+
+        for (int i = 0; i < sequential.getClusters().size(); i++) {
+
+            Cluster seqCluster = sequential.getClusters().get(i);
+            Cluster parCluster = parallel.getClusters().get(i);
+
+            if (seqCluster.getPoints().size() != parCluster.getPoints().size()) {
+                return false;
+            }
+
+            double dx = seqCluster.getCentroid().getX()
+                    - parCluster.getCentroid().getX();
+
+            double dy = seqCluster.getCentroid().getY()
+                    - parCluster.getCentroid().getY();
+
+            if (Math.abs(dx) > 1e-9 || Math.abs(dy) > 1e-9) {
+                return false;
+            }
+        }
+
+        Map<Point, Integer> sequentialAssignments = new IdentityHashMap<>();
+
+        for (int i = 0; i < sequential.getClusters().size(); i++) {
+
+            for (Point point : sequential.getClusters().get(i).getPoints()) {
+                sequentialAssignments.put(point, i);
+            }
+        }
+
+        for (int i = 0; i < parallel.getClusters().size(); i++) {
+
+            for (Point point : parallel.getClusters().get(i).getPoints()) {
+
+                Integer sequentialCluster = sequentialAssignments.get(point);
+
+                if (sequentialCluster == null || sequentialCluster != i) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+    
+    
+    
+    private static double calculateIterationMedian(
+            long[][] iterationTimes,
+            int iterationIndex) {
+
+        long[] times = new long[iterationTimes.length];
+
+        int count = 0;
+
+        for (long[] runTimes : iterationTimes) {
+
+            if (runTimes != null && iterationIndex < runTimes.length) {
+
+                times[count] = runTimes[iterationIndex];
+                count++;
+            }
+        }
+
+        long[] validTimes = Arrays.copyOf(times, count);
+
+        return calculateMedian(validTimes);
     }
 }

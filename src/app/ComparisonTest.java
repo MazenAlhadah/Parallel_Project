@@ -60,6 +60,21 @@ public class ComparisonTest {
                 / parResult.getExecutionTime();
 
         System.out.println("\nSpeedup: " + speedup);
+        
+        List<List<Point>> seqHistory =
+        seqResult.getCentroidHistory();
+
+        List<List<Point>> parHistory =
+                parResult.getCentroidHistory();
+
+        System.out.println("Sequential History Size: "
+                + seqHistory.size());
+
+        System.out.println("Parallel History Size: "
+                + parHistory.size());
+
+        System.out.println("Expected History Size: "
+                + (seqResult.getIterations() + 1));
     }
 }
 

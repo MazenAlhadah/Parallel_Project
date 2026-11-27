@@ -49,6 +49,19 @@ public class SequentialTest {
         System.out.println("Execution Time: "
                 + result.getExecutionTime() + " ms");
 
+        
+        long[] times = result.getIterationTimesNanos();
+
+        System.out.println("\nIteration Times:");
+
+        for (int i = 0; i < times.length; i++) {
+            System.out.printf(
+                "Iteration %d: %.4f ms%n",
+                i + 1,
+                times[i] / 1_000_000.0
+            );
+        }
+        
         System.out.println("\nCluster Details:");
 
         int index = 1;

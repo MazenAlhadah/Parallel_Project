@@ -33,19 +33,17 @@ public class DataGenerator {
             do {
                 validPosition = true;
 
-                double x = 10 + random.nextDouble() * 80;
-                double y = 10 + random.nextDouble() * 80;
+                double x = 10 + random.nextDouble() * 280;
+                double y = 20 + random.nextDouble() * 30;
 
                 for (int j = 0; j < i; j++) {
 
                     double dx = x - centers[j][0];
                     double dy = y - centers[j][1];
 
-                    double distance = Math.sqrt(
-                            dx * dx + dy * dy
-                    );
+                    double distance = Math.sqrt(dx * dx + dy * dy);
 
-                    if (distance < 25) {
+                    if (distance < 36) {
                         validPosition = false;
                         break;
                     }
@@ -61,13 +59,11 @@ public class DataGenerator {
 
         for (int i = 0; i < size; i++) {
 
-            int cluster = i % centers.length;
+            int cluster = i % numberOfGroups;
 
-            double x = centers[cluster][0]
-                    + random.nextGaussian() * 5;
+            double x = centers[cluster][0]+ random.nextGaussian() * 5;
 
-            double y = centers[cluster][1]
-                    + random.nextGaussian() * 5;
+            double y = centers[cluster][1]+ random.nextGaussian() * 5;
 
             points.add(new Point(x, y));
         }

@@ -24,34 +24,24 @@ public class KMeansParallel implements KMeans {
     @Override
     public KMeansResult fit(List<Point> points, KMeansConfig config) {
 
-        if (points == null || points.isEmpty()) {
-            throw new IllegalArgumentException("Dataset cannot be empty");
-        }
         
-        if (config == null) {
-            throw new IllegalArgumentException(
-            "Configuration cannot be null"
-            );
-        }
+            validateInput(points, config);
 
-        if (config.getMaxIterations() <= 0 ||
-                config.getTolerance() < 0) {
-            throw new IllegalArgumentException(
-                    "Invalid K-Means configuration"
-            );
-        }
-
-        if (config.getK() <= 0 || config.getK() > points.size()) {
-            throw new IllegalArgumentException("Invalid K value");
-        }
-
-        long startTime = System.nanoTime();
+            long startTime = System.nanoTime();
+            
 
         List<Cluster> clusters = initializeClusters(points, config);
 
+        
+        List<List<Point>> centroidHistory = new ArrayList<>();
+
+        centroidHistory.add(snapshotCentroids(clusters));
+        
         ForkJoinPool pool = new ForkJoinPool();
 
         int iterations = 0;
+        
+        long[] iterationTimes = new long[config.getMaxIterations()];
 
         try {
 
@@ -59,6 +49,8 @@ public class KMeansParallel implements KMeans {
                  iteration < config.getMaxIterations();
                  iteration++) {
 
+                long iterationStart = System.nanoTime();
+                
                 for (Cluster cluster : clusters) {
                     cluster.clearPoints();
                 }
@@ -114,10 +106,22 @@ public class KMeansParallel implements KMeans {
 
                 iterations = iteration + 1;
 
+                iterationTimes[iteration] = System.nanoTime() - iterationStart;
+
+                centroidHistory.add(snapshotCentroids(clusters));
+                
                 if (maxMovement < config.getTolerance()) {
                     break;
                 }
             }
+            
+            long[] actualIterationTimes = new long[iterations];
+
+            System.arraycopy(
+                iterationTimes, 0,
+                actualIterationTimes, 0,
+                iterations
+            );
 
             for (Cluster cluster : clusters) {
                 cluster.clearPoints();
@@ -149,7 +153,7 @@ public class KMeansParallel implements KMeans {
                     clusters,
                     iterations,
                     sse,
-                    executionTime
+                    executionTime,actualIterationTimes,centroidHistory
             );
 
         } finally {
@@ -157,6 +161,24 @@ public class KMeansParallel implements KMeans {
         }
     }
 
+    
+    
+    private List<Point> snapshotCentroids(List<Cluster> clusters) {
+
+        List<Point> snapshot = new ArrayList<>();
+
+        for (Cluster cluster : clusters) {
+
+            Point centroid = cluster.getCentroid();
+
+            snapshot.add(new Point(
+                    centroid.getX(),
+                    centroid.getY()
+            ));
+        }
+
+        return snapshot;
+    }
     
 private List<Cluster> initializeClusters(
         List<Point> points,
