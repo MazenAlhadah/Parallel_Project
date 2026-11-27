@@ -19,13 +19,16 @@ public class ValidationTest {
 
     public static void main(String[] args) {
 
+        long seed = System.nanoTime();
+
+        
         List<Point> points = new ArrayList<>();
 
         points.add(new Point(10, 20));
         points.add(null);
 
         KMeansConfig config =
-                new KMeansConfig(2, 100, 0.001, 42);
+                new KMeansConfig(2, 100, 0.001, seed);
 
         KMeansSequential algorithm = new KMeansSequential();
 

@@ -28,6 +28,8 @@ public class PerformanceTest {
 
     public static void main(String[] args) {
 
+        long seed = System.nanoTime();
+
         System.out.println(
                 "Available CPU Cores: "
                 + Runtime.getRuntime().availableProcessors()
@@ -57,12 +59,12 @@ public class PerformanceTest {
         for (int size : datasetSizes) {
 
             List<Point> points =
-                    DataGenerator.generateData(size, 42);
+                    DataGenerator.generateData(size, seed);
 
             for (int k : kValues) {
 
                 KMeansConfig config = new KMeansConfig(
-                        k, 100, 0.001, 42
+                        k, 100, 0.001, seed
                 );
 
                 for (int i = 0; i < warmUpRuns; i++) {

@@ -20,11 +20,13 @@ public class SequentialTest {
 
     public static void main(String[] args) {
 
+        long seed = System.nanoTime();
+
         List<Point> points =
-                DataGenerator.generateData(10000, 42);
+                DataGenerator.generateData(10000, seed);
 
         KMeansConfig config =
-                new KMeansConfig(3, 100, 0.001, 42);
+                new KMeansConfig(3, 100, 0.001, seed);
 
         KMeansSequential kmeans =
                 new KMeansSequential();
