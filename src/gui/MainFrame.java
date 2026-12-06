@@ -63,6 +63,9 @@ public class MainFrame extends javax.swing.JFrame {
         txtK = new javax.swing.JTextField();
         lbMaxIterations = new javax.swing.JLabel();
         txtMaxIterations = new javax.swing.JTextField();
+        btnNextStep = new javax.swing.JButton();
+        btnPrevStep = new javax.swing.JButton();
+        lblStepInfo = new javax.swing.JLabel();
         Results = new javax.swing.JPanel();
         lblSequentialTime1 = new javax.swing.JLabel();
         lblParallelTime1 = new javax.swing.JLabel();
@@ -102,6 +105,16 @@ public class MainFrame extends javax.swing.JFrame {
         txtMaxIterations.setText("100");
         txtMaxIterations.addActionListener(this::txtMaxIterationsActionPerformed);
 
+        btnNextStep.setText("next");
+        btnNextStep.setEnabled(false);
+        btnNextStep.addActionListener(this::btnNextStepActionPerformed);
+
+        btnPrevStep.setText("prev");
+        btnPrevStep.setEnabled(false);
+        btnPrevStep.addActionListener(this::btnPrevStepActionPerformed);
+
+        lblStepInfo.setText("-");
+
         javax.swing.GroupLayout ControlsLayout = new javax.swing.GroupLayout(Controls);
         Controls.setLayout(ControlsLayout);
         ControlsLayout.setHorizontalGroup(
@@ -113,25 +126,32 @@ public class MainFrame extends javax.swing.JFrame {
                         .addGroup(ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(ControlsLayout.createSequentialGroup()
-                                .addGroup(ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lbDatasetSize, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtDatasetSize, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(18, 18, 18)
-                                .addGroup(ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, ControlsLayout.createSequentialGroup()
-                                        .addComponent(txtK, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(txtMaxIterations, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, ControlsLayout.createSequentialGroup()
-                                        .addComponent(lbK, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(73, 73, 73)
-                                        .addComponent(lbMaxIterations, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                .addGroup(ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(btnNextStep)
+                                    .addGroup(ControlsLayout.createSequentialGroup()
+                                        .addGroup(ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lbDatasetSize, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtDatasetSize, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(18, 18, 18)
+                                        .addGroup(ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, ControlsLayout.createSequentialGroup()
+                                                .addComponent(txtK, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                .addComponent(txtMaxIterations, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, ControlsLayout.createSequentialGroup()
+                                                .addComponent(lbK, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addGap(73, 73, 73)
+                                                .addComponent(lbMaxIterations, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addGap(42, 42, 42)
+                                .addComponent(btnPrevStep))))
                     .addGroup(ControlsLayout.createSequentialGroup()
                         .addGap(155, 155, 155)
                         .addComponent(btnRun)
                         .addGap(57, 57, 57)
                         .addComponent(btnClear)))
-                .addContainerGap(271, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                .addComponent(lblStepInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(47, 47, 47))
         );
         ControlsLayout.setVerticalGroup(
             ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -151,7 +171,10 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(ControlsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRun)
-                    .addComponent(btnClear, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnClear, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnNextStep)
+                    .addComponent(btnPrevStep)
+                    .addComponent(lblStepInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(19, Short.MAX_VALUE))
         );
 
@@ -244,7 +267,7 @@ public class MainFrame extends javax.swing.JFrame {
         );
         panelVisualizationLayout.setVerticalGroup(
             panelVisualizationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 275, Short.MAX_VALUE)
+            .addGap(0, 253, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -262,7 +285,7 @@ public class MainFrame extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(Controls, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(28, 28, 28)
                 .addComponent(Results, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panelVisualization, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -401,6 +424,7 @@ public class MainFrame extends javax.swing.JFrame {
                     clusterPanel.setCentroidHistory(
                             parResult.getCentroidHistory()
                     );
+                    updateStepControls();
 
                 } catch (Exception e) {
 
@@ -431,6 +455,9 @@ public class MainFrame extends javax.swing.JFrame {
         lblParallelSSE.setText("-");
         clusterPanel.setClusters(null);
         clusterPanel.setCentroidHistory(null);
+        btnPrevStep.setEnabled(false);
+        btnNextStep.setEnabled(false);
+        lblStepInfo.setText("Step: -");
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void txtMaxIterationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMaxIterationsActionPerformed
@@ -441,9 +468,27 @@ public class MainFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDatasetSizeActionPerformed
 
+    private void btnNextStepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextStepActionPerformed
+        clusterPanel.nextStep();
+        updateStepControls();
+
+    }//GEN-LAST:event_btnNextStepActionPerformed
+
+    private void btnPrevStepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrevStepActionPerformed
+
+        clusterPanel.prevStep();
+        updateStepControls();
+    }//GEN-LAST:event_btnPrevStepActionPerformed
+
     /**
      * @param args the command line arguments
      */
+    
+    private void updateStepControls() {
+        btnPrevStep.setEnabled(clusterPanel.hasPrevStep());
+        btnNextStep.setEnabled(clusterPanel.hasNextStep());
+        lblStepInfo.setText("Step: " + clusterPanel.getCurrentStep() + " / " + clusterPanel.getTotalSteps());
+    }
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -470,6 +515,8 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JPanel Controls;
     private javax.swing.JPanel Results;
     private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnNextStep;
+    private javax.swing.JButton btnPrevStep;
     private javax.swing.JButton btnRun;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lbDatasetSize;
@@ -487,6 +534,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblSequentialTime1;
     private javax.swing.JLabel lblSpeedup;
     private javax.swing.JLabel lblSpeedup1;
+    private javax.swing.JLabel lblStepInfo;
     private javax.swing.JPanel panelVisualization;
     private javax.swing.JTextField txtDatasetSize;
     private javax.swing.JTextField txtK;

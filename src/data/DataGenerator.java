@@ -61,14 +61,14 @@ public class DataGenerator {
 
             int cluster = i % numberOfGroups;
 
-            //double x = centers[cluster][0]+ random.nextGaussian() * 5;
-            //double y = centers[cluster][1]+ random.nextGaussian() * 5;
+            double x = centers[cluster][0]+ random.nextGaussian() * 5;
+            double y = centers[cluster][1]+ random.nextGaussian() * 5;
             
-            double x = centers[cluster][0]+ random.nextGaussian() * 500;
-            double y = centers[cluster][1]+ random.nextGaussian() * 500;
+            //double x = centers[cluster][0]+ random.nextGaussian() * 500;
+            //double y = centers[cluster][1]+ random.nextGaussian() * 500;
 
-            //double x = centers[cluster][0] + (random.nextDouble() * 1000 - 500);
-            //double y = centers[cluster][1] + (random.nextDouble() * 1000 - 500);
+           // double x = centers[cluster][0] + (random.nextDouble() * 1000 - 500);
+           // double y = centers[cluster][1] + (random.nextDouble() * 1000 - 500);
             
             points.add(new Point(x, y));
         }

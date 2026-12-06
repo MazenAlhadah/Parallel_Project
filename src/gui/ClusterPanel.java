@@ -9,6 +9,7 @@ package gui;
  * @author mmazn
  */
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -24,6 +25,7 @@ public class ClusterPanel extends JPanel {
 
     private List<Cluster> clusters;
     private List<List<Point>> centroidHistory;
+    private int currentStep = 0;
 
     private final Color[] clusterColors = {
         Color.RED,
@@ -47,7 +49,38 @@ public class ClusterPanel extends JPanel {
     
     public void setCentroidHistory(List<List<Point>> centroidHistory) {
         this.centroidHistory = centroidHistory;
+        this.currentStep = 0;
         repaint();
+    }
+    
+    public boolean hasNextStep() {
+        return centroidHistory != null && currentStep < centroidHistory.size() - 1;
+    }
+
+    public boolean hasPrevStep() {
+        return centroidHistory != null && currentStep > 0;
+    }
+
+    public void nextStep() {
+        if (hasNextStep()) {
+            currentStep++;
+            repaint();
+        }
+    }
+
+    public void prevStep() {
+        if (hasPrevStep()) {
+            currentStep--;
+            repaint();
+        }
+    }
+
+    public int getCurrentStep() {
+        return currentStep;
+    }
+
+    public int getTotalSteps() {
+        return (centroidHistory != null) ? centroidHistory.size() - 1 : 0;
     }
 
     @Override
@@ -123,6 +156,7 @@ public class ClusterPanel extends JPanel {
             ];
 
             g2.setColor(color);
+            
 
             for (Point point : cluster.getPoints()) {
 
@@ -136,74 +170,48 @@ public class ClusterPanel extends JPanel {
 
                 g2.fillOval(x, y, 5, 5);
             }
-
-
-            Point centroid = cluster.getCentroid();
-
-            int cx = margin + (int) (
-                    (centroid.getX() - minX) / rangeX * width
-            );
-
-            int cy = getHeight() - margin - (int) (
-                    (centroid.getY() - minY) / rangeY * height
-            );
-
-            g2.setColor(Color.BLACK);
-            g2.fillOval(cx - 7, cy - 7, 14, 14);
-
-            g2.setColor(color);
-            g2.drawOval(cx - 7, cy - 7, 14, 14);
         }
-        if (centroidHistory != null && centroidHistory.size() > 1 && centroidHistory.get(0).size() == clusters.size()) {
+        
+boolean hasHistory = centroidHistory != null && !centroidHistory.isEmpty()
+                && centroidHistory.get(0).size() == clusters.size();
 
-            for (int clusterIndex = 0;
-                    clusterIndex < clusters.size();
-                    clusterIndex++) {
+        if (hasHistory) {
+            int maxStep = Math.min(currentStep, centroidHistory.size() - 1);
+            g2.setStroke(new BasicStroke(2.5f));
 
-           
+            for (int clusterIndex = 0; clusterIndex < clusters.size(); clusterIndex++) {
+                Color clusterColor = clusterColors[clusterIndex % clusterColors.length];
+
                 g2.setColor(Color.BLACK);
-                for (int i = 1; i < centroidHistory.size(); i++) {
+                for (int i = 1; i <= maxStep; i++) {
+                    Point previous = centroidHistory.get(i - 1).get(clusterIndex);
+                    Point current = centroidHistory.get(i).get(clusterIndex);
 
-                    Point previous = centroidHistory.get(i - 1)
-                            .get(clusterIndex);
-
-                    Point current = centroidHistory.get(i)
-                            .get(clusterIndex);
-
-                    int x1 = margin + (int) (
-                            (previous.getX() - minX) / rangeX * width
-                    );
-
-                    int y1 = getHeight() - margin - (int) (
-                            (previous.getY() - minY) / rangeY * height
-                    );
-
-                    int x2 = margin + (int) (
-                            (current.getX() - minX) / rangeX * width
-                    );
-
-                    int y2 = getHeight() - margin - (int) (
-                            (current.getY() - minY) / rangeY * height
-                    );
+                    int x1 = margin + (int) ((previous.getX() - minX) / rangeX * width);
+                    int y1 = getHeight() - margin - (int) ((previous.getY() - minY) / rangeY * height);
+                    int x2 = margin + (int) ((current.getX() - minX) / rangeX * width);
+                    int y2 = getHeight() - margin - (int) ((current.getY() - minY) / rangeY * height);
 
                     g2.drawLine(x1, y1, x2, y2);
                 }
 
                 Point initial = centroidHistory.get(0).get(clusterIndex);
+                int startX = margin + (int) ((initial.getX() - minX) / rangeX * width);
+                int startY = getHeight() - margin - (int) ((initial.getY() - minY) / rangeY * height);
+                g2.setColor(Color.DARK_GRAY);
+                g2.fillRect(startX - 4, startY - 4, 8, 8);
 
-                int startX = margin + (int) (
-                        (initial.getX() - minX) / rangeX * width
-                );
+                Point activeCentroid = centroidHistory.get(maxStep).get(clusterIndex);
+                int cx = margin + (int) ((activeCentroid.getX() - minX) / rangeX * width);
+                int cy = getHeight() - margin - (int) ((activeCentroid.getY() - minY) / rangeY * height);
 
-                int startY = getHeight() - margin - (int) (
-                        (initial.getY() - minY) / rangeY * height
-                );
-
-                g2.fillOval(startX - 4, startY - 4, 8, 8);
+                g2.setColor(Color.BLACK);
+                g2.fillOval(cx - 8, cy - 8, 16, 16);
+                g2.setColor(clusterColor);
+                g2.drawOval(cx - 8, cy - 8, 16, 16);
             }
         }
 
         g2.dispose();
     }
 }
-
