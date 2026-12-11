@@ -55,7 +55,7 @@ public class PerformanceTest {
         for (int size : datasetSizes) {
 
             List<Point> points =
-                    DataGenerator.generateData(size, seed);
+                    DataGenerator.generateData(size, seed,3);
 
             for (int k : kValues) {
 

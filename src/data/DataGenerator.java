@@ -15,13 +15,13 @@ import model.Point;
 
 public class DataGenerator {
 
-    public static List<Point> generateData(int size, long seed) {
+    public static List<Point> generateData(int size, long seed,int k){
 
         List<Point> points = new ArrayList<>();
 
         Random random = new Random(seed);
 
-        int numberOfGroups = 3;
+        int numberOfGroups = k;
 
         double[][] centers = new double[numberOfGroups][2];
 

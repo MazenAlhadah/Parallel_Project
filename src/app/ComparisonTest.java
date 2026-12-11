@@ -26,7 +26,7 @@ public class ComparisonTest {
 
         long seed = System.nanoTime();
 
-        List<Point> points = DataGenerator.generateData(10000,seed);
+        List<Point> points = DataGenerator.generateData(10000,seed,3);
 
         KMeansConfig config = new KMeansConfig(
                 3,

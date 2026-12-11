@@ -22,7 +22,7 @@ public class ParallelTest {
         long seed = System.nanoTime();
 
         List<Point> points =
-                DataGenerator.generateData(10000, seed);
+                DataGenerator.generateData(10000, seed,3);
 
         KMeansConfig config =
                 new KMeansConfig(3, 100, 0.001, seed);

@@ -345,7 +345,7 @@ public class MainFrame extends javax.swing.JFrame {
                 long seed = System.nanoTime();
 
                 List<Point> points =
-                        DataGenerator.generateData(datasetSize, seed);
+                        DataGenerator.generateData(datasetSize, seed,k);
 
                 KMeansConfig config = new KMeansConfig(
                         k,

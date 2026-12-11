@@ -9,18 +9,40 @@ package algorithm;
  * @author mmazn
  */
 import java.util.List;
-import java.util.concurrent.RecursiveAction;
-import model.Point;
+import java.util.concurrent.RecursiveTask;
 import model.Cluster;
+import model.Point;
 
-public class KMeansAssignTask extends RecursiveAction {
+public class KMeansAssignTask extends RecursiveTask<KMeansAssignTask.PartialResult> {
 
-    private List<Point> points;
-    private List<Cluster> clusters;
-    private int[] assignments;
+    public static class PartialResult {
+        public final double[] sumX;
+        public final double[] sumY;
+        public final int[] count;
 
-    private int start;
-    private int end;
+        public PartialResult(int k) {
+            this.sumX = new double[k];
+            this.sumY = new double[k];
+            this.count = new int[k];
+        }
+
+        public static PartialResult merge(PartialResult left, PartialResult right) {
+            int k = left.count.length;
+            PartialResult merged = new PartialResult(k);
+            for (int c = 0; c < k; c++) {
+                merged.sumX[c] = left.sumX[c] + right.sumX[c];
+                merged.sumY[c] = left.sumY[c] + right.sumY[c];
+                merged.count[c] = left.count[c] + right.count[c];
+            }
+            return merged;
+        }
+    }
+
+    private final List<Point> points;
+    private final List<Cluster> clusters;
+    private final int[] assignments;
+    private final int start;
+    private final int end;
 
     private static final int THRESHOLD = 1000;
 
@@ -30,7 +52,6 @@ public class KMeansAssignTask extends RecursiveAction {
             int[] assignments,
             int start,
             int end) {
-
         this.points = points;
         this.clusters = clusters;
         this.assignments = assignments;
@@ -39,24 +60,22 @@ public class KMeansAssignTask extends RecursiveAction {
     }
 
     @Override
-    protected void compute() {
+    protected PartialResult compute() {
+        int k = clusters.size();
 
         if (end - start <= THRESHOLD) {
+            PartialResult local = new PartialResult(k);
 
             for (int i = start; i < end; i++) {
-
                 Point point = points.get(i);
 
                 int nearestCluster = 0;
                 double minDistance = Double.MAX_VALUE;
 
-                for (int j = 0; j < clusters.size(); j++) {
-
+                for (int j = 0; j < k; j++) {
                     Point centroid = clusters.get(j).getCentroid();
-
                     double dx = point.getX() - centroid.getX();
                     double dy = point.getY() - centroid.getY();
-
                     double distance = dx * dx + dy * dy;
 
                     if (distance < minDistance) {
@@ -65,24 +84,29 @@ public class KMeansAssignTask extends RecursiveAction {
                     }
                 }
 
-                assignments[i] = nearestCluster;
+                if (assignments != null) {
+                    assignments[i] = nearestCluster;
+                }
+
+                local.sumX[nearestCluster] += point.getX();
+                local.sumY[nearestCluster] += point.getY();
+                local.count[nearestCluster]++;
             }
 
+            return local;
         } else {
-
             int middle = (start + end) / 2;
 
-            KMeansAssignTask leftTask =
-                    new KMeansAssignTask(
-                            points, clusters, assignments,
-                            start, middle);
+            KMeansAssignTask leftTask = new KMeansAssignTask(
+                    points, clusters, assignments, start, middle);
+            KMeansAssignTask rightTask = new KMeansAssignTask(
+                    points, clusters, assignments, middle, end);
 
-            KMeansAssignTask rightTask =
-                    new KMeansAssignTask(
-                            points, clusters, assignments,
-                            middle, end);
+            leftTask.fork();
+            PartialResult rightResult = rightTask.compute();
+            PartialResult leftResult = leftTask.join();
 
-            invokeAll(leftTask, rightTask);
+            return PartialResult.merge(leftResult, rightResult);
         }
     }
 }
